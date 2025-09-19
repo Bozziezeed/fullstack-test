@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test</title>
+</head>
+<body>
+    <h1>Debug Test</h1>
+    <p>If you see this, basic HTML is working.</p>
+    <div id="root">Loading React...</div>
+
+    <script>
+        console.log('Debug script loaded');
+
+        // Test if we can access the React app
+        setTimeout(() => {
+            const root = document.getElementById('root');
+            if (root && root.innerHTML === 'Loading React...') {
+                console.error('React app did not load - root element unchanged');
+                root.innerHTML = '<div style="color: red;">❌ React app failed to load</div>';
+            } else {
+                console.log('React app appears to have loaded');
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
